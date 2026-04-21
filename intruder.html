@@ -1,0 +1,179 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Intruder Detection System | Boundary Alarm Showcase</title>
+    <style>
+        :root {
+            --bg-1: #061327;
+            --bg-2: #102f46;
+            --card: rgba(5, 22, 36, 0.72);
+            --line: rgba(137, 187, 217, 0.35);
+            --ink: #f1fbff;
+            --muted: #add2e3;
+            --ok: #14b86a;
+            --warn: #ff7d4d;
+            --danger: #ff3f58;
+        }
+
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            font-family: "Segoe UI", "Trebuchet MS", sans-serif;
+            color: var(--ink);
+            background:
+                radial-gradient(1200px 500px at 20% -10%, rgba(39, 215, 216, 0.18), transparent 60%),
+                radial-gradient(900px 500px at 90% -20%, rgba(255, 63, 88, 0.18), transparent 55%),
+                linear-gradient(135deg, var(--bg-1), var(--bg-2));
+            min-height: 100vh;
+        }
+
+        .wrap {
+            width: min(1100px, 92vw);
+            margin: 24px auto 40px;
+            display: grid;
+            gap: 18px;
+        }
+
+        .hero,
+        .panel {
+            background: var(--card);
+            border: 1px solid var(--line);
+            border-radius: 18px;
+            padding: 18px;
+            backdrop-filter: blur(8px);
+        }
+
+        .title {
+            margin: 0 0 8px;
+            font-size: clamp(1.6rem, 3vw, 2.4rem);
+            letter-spacing: 0.4px;
+        }
+
+        .subtitle {
+            margin: 0;
+            color: var(--muted);
+            line-height: 1.6;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            gap: 18px;
+        }
+
+        .panel h2 {
+            margin: 0 0 12px;
+            font-size: 1.12rem;
+        }
+
+        .alert-shot {
+            width: 100%;
+            border-radius: 14px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            display: block;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+        }
+
+        .badges {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 12px;
+        }
+
+        .badge {
+            border-radius: 999px;
+            padding: 8px 12px;
+            font-size: 0.9rem;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: #e8f7ff;
+        }
+
+        .badge.ok { background: rgba(20, 184, 106, 0.2); }
+        .badge.warn { background: rgba(255, 125, 77, 0.2); }
+        .badge.danger { background: rgba(255, 63, 88, 0.2); }
+
+        .list {
+            margin: 0;
+            padding-left: 18px;
+            color: var(--muted);
+            line-height: 1.8;
+        }
+
+        .code {
+            margin-top: 10px;
+            font-family: Consolas, "Courier New", monospace;
+            background: rgba(0, 0, 0, 0.35);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 10px;
+            padding: 10px 12px;
+            color: #d9f2ff;
+            overflow-x: auto;
+        }
+
+        .footer {
+            text-align: center;
+            color: #99bfd4;
+            font-size: 0.92rem;
+            margin-top: 4px;
+        }
+
+        @media (max-width: 900px) {
+            .grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <main class="wrap">
+        <section class="hero">
+            <h1 class="title">Intruder Detection System</h1>
+            <p class="subtitle">
+                Real-time boundary monitoring with motion analysis, person-aware detection, audio alarms,
+                and distance-based threat context. This page highlights the system output and how to run it.
+            </p>
+        </section>
+
+        <section class="grid">
+            <article class="panel">
+                <h2>Alert Evidence</h2>
+                <img src="Alerts/alert.jpg" alt="Intrusion alert snapshot" class="alert-shot">
+                <div class="badges">
+                    <span class="badge danger">Alarm Triggered</span>
+                    <span class="badge warn">Boundary Cross Event</span>
+                    <span class="badge ok">Captured in Alerts/alert.jpg</span>
+                </div>
+            </article>
+
+            <article class="panel">
+                <h2>Core Modules</h2>
+                <ul class="list">
+                    <li><strong>intruder-gui.py</strong> - desktop control panel and live boundary drawing</li>
+                    <li><strong>intruder.py</strong> - OpenCV motion-based alarm runner</li>
+                    <li><strong>intruder+person.py</strong> - YOLOv8 person-focused crossing detection</li>
+                    <li><strong>with_ranging.py</strong> - person distance and position estimation</li>
+                </ul>
+
+                <h2 style="margin-top:16px;">Quick Start</h2>
+                <div class="code">pip install -r requirements.txt</div>
+                <div class="code">python intruder-gui.py</div>
+            </article>
+        </section>
+
+        <section class="panel">
+            <h2>Detection Flow</h2>
+            <ul class="list">
+                <li>Capture camera frames and preprocess with grayscale + blur.</li>
+                <li>Compute frame difference and extract contour-based motion points.</li>
+                <li>Measure point-to-line distance against user-defined boundaries.</li>
+                <li>Trigger visual + audio alert when crossing threshold is reached.</li>
+                <li>Optional: filter by person detections and annotate estimated distance.</li>
+            </ul>
+        </section>
+
+        <p class="footer">Built for practical surveillance experiments and rapid deployment testing.</p>
+    </main>
+</body>
+</html>
